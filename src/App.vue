@@ -1,5 +1,9 @@
 <template>
-    <CardChamp v-for="(champion, name) in champions" :key="champion" :url_splashart="`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${name}_0.jpg`" :champ="name" :info="champion.info"/>
+    <CardChamp v-for="(champion, name) in champions" :key="champion"
+               :url_loading="`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${name}_0.jpg`"
+               :url_splashart="`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${name}_0.jpg`"
+               :champ="name" :info="champion.info"
+    />
 </template>
 
 <script setup>
