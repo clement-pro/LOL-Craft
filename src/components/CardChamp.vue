@@ -70,7 +70,7 @@ const props = defineProps(['url_loading','url_splashart','champ','info'])
 }
 
 h2 {
-  background: white;
+  background: #424242;
   margin: 0;
   padding: 10px;
   font-size: clamp(14px, 5vw, 16px);

@@ -1,14 +1,18 @@
 <template>
-    <CardChamp v-for="(champion, name) in champions" :key="champion"
-               :url_loading="`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${name}_0.jpg`"
-               :url_splashart="`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${name}_0.jpg`"
-               :champ="name" :info="champion.info"
-    />
+    <SearchBar :champions="champions" />
+    <div id="card">
+      <CardChamp v-for="(champion, name) in champions" :key="champion"
+                 :url_loading="`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${name}_0.jpg`"
+                 :url_splashart="`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${name}_0.jpg`"
+                 :champ="name" :info="champion.info"
+      />
+    </div>
 </template>
 
 <script setup>
 
 import CardChamp from "@/components/CardChamp.vue";
+import SearchBar   from "@/components/SearchBar.vue";
 import {onMounted, ref} from "vue";
 import api from "@/api";
 import axios from "axios";
@@ -26,11 +30,19 @@ onMounted(async () => {
 </script>
 
 <style>
-#app{
+body{
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #121212;
+  color: #e0e0e0;
+  padding: 20px;
+}
+#card{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
   margin-top: 20px;
   justify-items: center;
+
 }
 </style>
