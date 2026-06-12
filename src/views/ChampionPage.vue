@@ -1,23 +1,28 @@
 <script setup>
-import { ref, onMounted, watch } from "vue"
-import StatsBase from "@/components/StatsBase.vue";
-import api from "@/api";
+import {ref, onMounted, watch, computed} from "vue";
 import { useRoute } from 'vue-router';
 
-const route = useRoute();
+import StatsBase from "@/components/StatsBase.vue";
+import SkillsInfo from "@/components/SkillsInfo.vue";
+import api from "@/api";
 
+const route = useRoute();
 const name = route.query.name;
 const path = route.query.patch;
-
-const stats = ref({})
+const champion = ref({})
+const stats = computed(() => champion.value.stats || {})
+const spells = computed(() => champion.value.spells || {})
+const passive  = computed(() => champion.value.passive || {})
 
 async function fetchStats() {
-  const res = await api.get(
-      `/${path}/data/en_US/champion/${name}.json`
-  )
-
-  stats.value = res.data.data[name].stats
-  console.log(stats.value)
+    try {
+      const res = await api.get(
+          `/${path}/data/fr_FR/champion/${name}.json`
+      )
+      champion.value = res.data.data[name]
+    } catch (error) {
+      console.error('Error fetching champion:', error)
+    }
 }
 
 onMounted( () => {
@@ -28,7 +33,7 @@ watch(
     () => [route.query.name, route.query.patch],
     ([name, patch]) => {
       if (!name || !patch) return
-      fetchStats(name, patch)
+      fetchStats()
     },
     { immediate: true }
 )
@@ -36,6 +41,11 @@ watch(
 
 <template>
   <StatsBase :stats="stats" />
+  <SkillsInfo :urlSpell="`https://ddragon.leagueoflegends.com/cdn/${path}/img/spell/`"
+              :urlPassif="`https://ddragon.leagueoflegends.com/cdn/${path}/img/passive/`"
+              :spellsChamp="spells"
+              :passive="passive"
+  />
 </template>
 
 <style scoped>
