@@ -1,7 +1,9 @@
 <script setup>
 import { defineProps, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 
-const props = defineProps(['champions'])
+const router = useRouter()
+const props = defineProps(['champions', 'patch'])
 
 const loading = ref(false)
 const items = ref([])
@@ -29,6 +31,16 @@ function querySelections (v) {
     loading.value = false
   }, 500)
 }
+
+const onSelect = (value) => {
+  router.push({
+    name: 'Build',
+    query: {
+      patch: props.patch,
+      name: value
+    }
+  })
+}
 </script>
 
 <template>
@@ -40,7 +52,7 @@ function querySelections (v) {
         v-model:search="search"
         :items="items"
         :loading="loading"
-        autocomplete="off"
+        autocomplete="on"
         class="mx-4"
         density="comfortable"
         label="Champion "
@@ -48,9 +60,10 @@ function querySelections (v) {
         style="max-width: 300px; background-color: #121212;"
         hide-details
         hide-no-data
+        @update:modelValue="onSelect"
     ></v-autocomplete>
 
-    <v-btn icon="mdi-dots-vertical"></v-btn>
+
   </v-toolbar>
 </template>
 
