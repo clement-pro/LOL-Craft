@@ -45,8 +45,10 @@ defineProps(['stats']);
 
 <style scoped>
 .stats-card {
-  background: #1e1e1e;
+  background: rgba(26, 29, 36, 0.92);
   padding: 20px;
+  border: 1px solid rgba(68, 95, 165, 0.25);
+  backdrop-filter: blur(8px);
   border-radius: 12px;
   color: white;
   width: 100%;
@@ -68,7 +70,7 @@ defineProps(['stats']);
   display: flex;
   justify-content: space-between;
   padding: 8px 10px;
-  background: #2a2a2a;
+  background: #20232e;
   border-radius: 8px;
 }
 

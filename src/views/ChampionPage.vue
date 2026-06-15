@@ -11,8 +11,12 @@ const name = route.query.name;
 const path = route.query.patch;
 const champion = ref({})
 const stats = computed(() => champion.value.stats || {})
-const spells = computed(() => champion.value.spells || {})
-const passive  = computed(() => champion.value.passive || {})
+const spells = computed(() => champion.value.spells || [])
+const passive = computed(() => champion.value.passive || {
+  name: '',
+  description: '',
+  image: { full: '' }
+})
 
 async function fetchStats() {
     try {
