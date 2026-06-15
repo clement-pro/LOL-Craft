@@ -1,19 +1,14 @@
 <script setup>
-import {defineProps, watch} from 'vue';
+import {defineProps} from 'vue';
 
 
-const props = defineProps({
+defineProps({
   urlSpell: String,
   urlPassif: String,
   spellsChamp: Array,
   passive: Object,
 })
 
-
-
-watch(() => props.spellsChamp, (newVal) => {
-  console.log('spellsChamp update:', newVal)
-}, { immediate: true, deep: true })
 </script>
 
 <template>
